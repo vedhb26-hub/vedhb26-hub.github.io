@@ -322,9 +322,10 @@ footer .sig b{color:var(--green)}
         <div class="stack"><span>Python</span><span>linear algebra</span></div>
       </div>
       <div class="card">
-        <span class="num">R3</span><span class="kind">in progress</span>
+        <span class="num">R3</span><span class="kind">forecasting</span>
         <h3>When does a fancy forecast lose to a boring one?</h3>
-        <p><b>What I want to know:</b> when sales data is short and full of zeros, is a simple average sometimes better than a fancy model? <b>Plan:</b> change how much history there is, how much each item sells and how many zero days it has. Score every model, then check if the gaps are real or just luck. Results will go here.</p>
+        <p><b>What I wanted to know:</b> in my first project the moving average won on one score and the fancy model won on the other. Who is actually better? <b>What I did:</b> 400 grocery items, three forecast windows, history from 28 to 365 days. I split items by how much they sell and how many zero days they have, and kept every item's error so I could check the gaps with a bootstrap. <b>What I found:</b> the split is real. The moving average wins on RMSSE every time (0.807 vs 0.865 with a year of history). LightGBM wins on WAPE every time (about 0.73 vs 0.79). WAPE lets the big sellers decide. RMSSE gives every item one vote, and most items barely sell. Plot twist: neither is "better", it depends which score you pick.</p>
+        <div class="links"><a href="https://github.com/vedhb26-hub/fancy-vs-boring-forecast">see the numbers ↗</a></div>
         <div class="stack"><span>Python</span><span>LightGBM</span></div>
       </div>
     </div>
