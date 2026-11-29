@@ -228,7 +228,7 @@ footer .sig b{color:var(--green)}
     </div>
 
     <nav class="doors" aria-label="Explore">
-      <a class="door" href="#projects"><span><small>5 demos, 7 repos</small><b>Projects</b></span><span class="go">-&gt;</span></a>
+      <a class="door" href="#projects"><span><small>6 demos, 8 repos</small><b>Projects</b></span><span class="go">-&gt;</span></a>
       <a class="door" href="#about"><span><small>the short version</small><b>About</b></span><span class="go">-&gt;</span></a>
       <a class="door" href="https://github.com/vedhb26-hub"><span><small>source, unfiltered</small><b>GitHub</b></span><span class="go">-&gt;</span></a>
     </nav>
@@ -288,6 +288,13 @@ footer .sig b{color:var(--green)}
         <p>Every ball of India's Syed Mushtaq Ali Trophy in one place: batting and bowling leaderboards, full scorecards, the points table. It refreshes daily on its own, so new matches just appear. 104 matches and counting, no human required.</p>
         <div class="stack"><span>Python</span><span>Streamlit</span><span>TiDB</span></div>
         <div class="links"><a href="https://smat-2026-27-dashboard.streamlit.app/">open demo ↗</a><a href="https://github.com/vedhb26-hub/smat-2026-27-dashboard">view code ↗</a></div>
+      <div class="card">
+        <span class="num">08</span><span class="kind">demand forecasting</span>
+        <h3>Small-Shop Demand Forecast</h3>
+        <p>A corner shop's entire inventory strategy is a notebook and vibes. Upload a few weeks of sales and this predicts what to order next week, with a buffer so you don't run out. Trained on Walmart's M5 competition data, and it beats "order same as last week" even with just a month of history.</p>
+        <div class="stack"><span>Python</span><span>LightGBM</span><span>Streamlit</span></div>
+        <div class="links"><a href="https://small-shop-forecast.streamlit.app/">open demo ↗</a><a href="https://github.com/vedhb26-hub/small-shop-forecast">view code ↗</a></div>
+      </div>
       </div>
     </div>
     <p class="note">// streamlit demos nap on free hosting. if one's asleep, hit the wake button and give it half a minute</p>
@@ -301,7 +308,7 @@ footer .sig b{color:var(--green)}
     <div class="about-grid">
       <div class="about-card">
         <p>I'm <b>Ved Barve</b>, a second-year Data Science student at the University of Minnesota. Mostly Python, some Java against my will. I like tools that do one thing and do it properly.</p>
-        <p>The seven above are the survivors. Five have live demos you can actually try, and the code for everything is on my GitHub.</p>
+        <p>The eight above are the survivors. Six have live demos you can actually try, and the code for everything is on my GitHub.</p>
       </div>
       <div class="about-card">
         <ul class="facts">
@@ -324,7 +331,7 @@ footer .sig b{color:var(--green)}
 <script>
 (function(){
   var boot=document.getElementById('boot'),term=document.getElementById('bootTerm'),skip=document.getElementById('bootSkip');
-  var lines=['$ git clone ved-barve/portfolio','<span class="ok">✓</span> 7 projects found','<span class="ok">✓</span> 5 demos live','rendering…'];
+  var lines=['$ git clone ved-barve/portfolio','<span class="ok">✓</span> 8 projects found','<span class="ok">✓</span> 6 demos live','rendering…'];
   var i=0,done=false;
   function finish(){ if(done)return; done=true; boot.classList.add('done'); setTimeout(function(){boot.style.display='none'},600); typeHero(); }
   function nextLine(){
