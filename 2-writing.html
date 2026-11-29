@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing | Ved Barve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e14;
+  --bg2:#10141d;
+  --panel:#131826;
+  --line:#232b3d;
+  --text:#e6e9f0;
+  --dim:#8b93a7;
+  --green:#7ee787;
+  --amber:#ffa657;
+  --blue:#79c0ff;
+  --pink:#ff7b9c;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Space Grotesk",system-ui,sans-serif;
+  overflow-x:hidden;
+}
+body::before{ /* subtle grid, like graph paper under everything */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.16;
+}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---- boot loader ---- */
+#boot{
+  position:fixed;inset:0;background:var(--bg);z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .5s ease;
+}
+#boot.done{opacity:0;pointer-events:none}
+#boot .term{
+  width:min(520px,86vw);font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.9;color:var(--dim);
+}
+#boot .term .ok{color:var(--green)}
+#boot .skip{
+  position:absolute;bottom:26px;right:30px;background:none;border:1px solid var(--line);
+  color:var(--dim);border-radius:999px;padding:8px 18px;font-family:"JetBrains Mono",monospace;font-size:12px;cursor:pointer;
+}
+#boot .skip:hover{color:var(--text);border-color:var(--dim)}
+.caret{display:inline-block;width:9px;height:16px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---- header ---- */
+header{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;
+  display:flex;align-items:center;gap:14px;
+  background:rgba(19,24,38,.85);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 20px;
+}
+header .logo{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px}
+header .logo b{color:var(--green)}
+header nav{display:flex;gap:4px}
+header nav a{
+  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);text-decoration:none;
+  padding:7px 14px;border-radius:999px;transition:.15s;white-space:nowrap;
+}
+header nav a:hover{color:var(--text);background:var(--bg2)}
+header .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+/* ---- hero ---- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:110px 20px 40px;gap:34px}
+.keys{display:flex;gap:clamp(8px,2vw,20px)}
+.key{
+  width:clamp(64px,12vw,150px);aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"JetBrains Mono",monospace;font-weight:800;font-size:clamp(34px,7vw,84px);
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);border-bottom-width:5px;border-radius:16px;
+  color:var(--text);cursor:default;user-select:none;
+  transition:transform .08s ease,border-color .15s,color .15s;
+}
+.key:hover{transform:translateY(3px);border-bottom-width:2px;color:var(--green)}
+.key.accent{color:var(--amber)}
+.hero .who{
+  width:min(680px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;font-family:"JetBrains Mono",monospace;font-size:14px;line-height:2;text-align:left;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+.hero .who .bar{display:flex;gap:7px;margin-bottom:14px}
+.hero .who .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.hero .who .bar i:nth-child(1){background:#ff5f57}.hero .who .bar i:nth-child(2){background:#febc2e}.hero .who .bar i:nth-child(3){background:#28c840}
+.hero .who .p{color:var(--green)}
+.hero .who .cmd{color:var(--text)}
+.hero .who .out{color:var(--dim)}
+.hero .who .out b{color:var(--text);font-weight:700}
+.hero .who .out a{color:var(--blue);text-decoration:none}
+.hero .who .out a:hover{text-decoration:underline}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{
+  font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;text-decoration:none;
+  padding:13px 26px;border-radius:999px;border:1px solid var(--green);
+  background:var(--green);color:#0b0e14;transition:.15s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--dim)}
+
+/* side chips under hero */
+.chips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.chip{
+  display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:9px 18px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);
+}
+.chip b{color:var(--text);font-weight:500}
+.chip .pulse{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:blink 1.6s steps(1) infinite}
+
+/* ---- doors ---- */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:min(900px,92vw)}
+.door{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;text-decoration:none;display:flex;align-items:center;justify-content:space-between;
+  transition:.15s;
+}
+.door:hover{border-color:var(--green);transform:translateY(-3px)}
+.door small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.door b{font-size:20px;font-weight:700}
+.door .go{font-family:"JetBrains Mono",monospace;color:var(--dim)}
+.door:hover .go{color:var(--green)}
+
+/* ---- sections ---- */
+section{width:min(1000px,92vw);margin:0 auto;padding:90px 0 20px;scroll-margin-top:84px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.sec-head .tag{font-family:"JetBrains Mono",monospace;color:var(--green);font-size:13px}
+.sec-head h2{font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:-.02em}
+.sec-head h2 em{font-style:normal;color:var(--amber)}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;display:flex;flex-direction:column;gap:12px;transition:.15s;position:relative;
+}
+.card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.card .num{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim)}
+.card .kind{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--pink);letter-spacing:.08em;text-transform:uppercase}
+.card h3{font-size:21px;font-weight:700}
+.card p{color:var(--dim);font-size:14.5px;line-height:1.65;flex:1}
+.card .stack{display:flex;gap:7px;flex-wrap:wrap}
+.card .stack span{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--blue);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.card .links{display:flex;gap:14px;margin-top:4px}
+.card .links a{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--green);text-decoration:none}
+.card .links a:hover{text-decoration:underline}
+.note{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);margin-top:18px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+.about-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.about-card p{color:var(--dim);font-size:15px;line-height:1.75;margin-bottom:14px}
+.about-card p b{color:var(--text)}
+.facts{list-style:none;display:flex;flex-direction:column;gap:12px}
+.facts li{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dim);display:flex;gap:10px;align-items:baseline}
+.facts li b{color:var(--green);font-weight:500;min-width:88px}
+
+footer{padding:70px 20px 40px;text-align:center;color:var(--dim);font-family:"JetBrains Mono",monospace;font-size:12px}
+footer .sig{font-size:15px;color:var(--text);margin-bottom:8px}
+footer .sig b{color:var(--green)}
+@media(max-width:560px){
+  .hero{padding-top:90px;gap:26px}
+  header{gap:8px;padding:8px 8px 8px 14px;max-width:94vw}
+  header .logo{font-size:12px}
+  header nav a{padding:7px 9px;font-size:11px}
+  header nav a.sub{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>
+.post{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:16px}
+.post .kind{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--pink);letter-spacing:.08em;text-transform:uppercase}
+.post h3{font-size:22px;margin:8px 0 12px}
+.post p{color:var(--dim);font-size:15px;line-height:1.75;margin-bottom:12px}
+.post p b{color:var(--text)}
+.post .links a{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--green);text-decoration:none;margin-right:14px}
+.essay .by{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim)!important}
+.essay .prompt{font-style:italic;border-left:2px solid var(--line);padding-left:14px}
+.wrap{max-width:820px;margin:0 auto;padding:120px 20px 20px}
+.sub{margin-top:56px}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px;color:var(--dim);font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.7}
+</style>
+</head><body>
+<header><span class="logo">ved<b>@</b>umn<b>:~$</b></span><nav><a href="index.html">home</a><a href="index.html#research">research</a><a href="writing.html">writing</a><a class="sub" href="#professional">professional</a><a class="sub" href="#personal">personal</a></nav><span class="dot"></span></header>
+<main><div class="wrap">
+<div class="sec-head"><span class="tag">~/writing $</span><h2>things I <em>wrote</em></h2></div>
+<section class="sub" id="professional" style="margin-top:20px"><div class="sec-head"><span class="tag">~/writing/professional $</span><h2>about my <em>projects</em></h2></div>
+<article class="post"><span class="kind">forecasting</span><h3>How little sales history can a small shop get away with?</h3><p>A corner shop does not have years of clean sales data. It has a notebook, maybe an Excel sheet. So I wanted to know if a forecast can work with only about 4 weeks of history.</p><p>I took 400 Walmart items from the M5 competition data and cut their history to 28, 56, 84 or 365 days. Then I trained one model on all items together and compared it with two simple ideas: "order the same as last week" and a plain average.</p><p>The model had the lowest error at every history length, even at 28 days (0.77, against 0.80 for the average and 0.93 for last week). It beat "same as last week" on about 7 out of 10 items. One thing I did not expect: on a second score called RMSSE, the plain average actually did better. So "best model" depends on how you score it.</p><div class="links"><a href="https://github.com/vedhb26-hub/small-shop-forecast">read the repo ↗</a><a href="https://small-shop-forecast.streamlit.app/">try the demo ↗</a></div></article>
+<article class="post"><span class="kind">cricket data</span><h3>Comparing T20 players with ball-by-ball data</h3><p>I wanted a way to compare two cricketers on the stats that matter in modern T20, not just runs and average. The app lets you pick two players and compare strike rate, dot-ball %, boundary %, powerplay/middle/death splits and how fast they score in their first 10 balls.</p><p>The data comes from Cricsheet, which is free and ball-by-ball. I started with men&#39;s T20Is since 2023, then widened it to all T20s (IPL, BBL and more, about 14.7k matches). One gap: Cricsheet is missing some Afghanistan matches, so a few players&#39; totals come out lower than on ESPNcricinfo. The app says so in a footnote.</p><div class="links"><a href="https://t20-player-comparison.streamlit.app/">open the app ↗</a><a href="https://github.com/vedhb26-hub/t20-player-comparison">view code ↗</a></div></article>
+<article class="post"><span class="kind">cricket data</span><h3>A database for the Syed Mushtaq Ali Trophy</h3><p>I wanted every ball of this season&#39;s Syed Mushtaq Ali Trophy in one place. I put the data in a MySQL-style database (TiDB Cloud free tier) and built a Streamlit dashboard on top: batting and bowling leaderboards, full scorecards and the points table.</p><p>It only covers the 2026/27 season. A script refreshes it every day, so new matches show up on their own.</p><div class="links"><a href="https://smat-2026-27-dashboard.streamlit.app/">open the dashboard ↗</a><a href="https://github.com/vedhb26-hub/smat-2026-27-dashboard">view code ↗</a></div></article>
+<article class="post"><span class="kind">analytics</span><h3>Spotting odd hours in a building&#39;s electricity use</h3><p>This dashboard compares what a building actually used with what a model expected, and lists the hours that look unusual. It uses historical public US building data, so it is a demo of the idea, not live monitoring. You can download the results as a CSV.</p><div class="links"><a href="https://building-electricity-review.streamlit.app/">open the demo ↗</a><a href="https://github.com/vedhb26-hub/building-electricity-review">view code ↗</a></div></article>
+<article class="post"><span class="kind">personal finance</span><h3>MoneyInsights: where did my money go?</h3><p>Upload a CSV of your bank transactions and the app shows spending by category and income vs expenses month by month. You can filter it and download a report.</p><div class="links"><a href="https://moneyinsights.streamlit.app/">open the app ↗</a><a href="https://github.com/vedhb26-hub/spending-insights">view code ↗</a></div></article>
+</section>
+<section class="sub" id="personal"><div class="sec-head"><span class="tag">~/writing/personal $</span><h2>my own <em>stuff</em></h2></div>
+<article class="post essay"><span class="kind">essay</span><h3>PERSPECTIVE - THE GREATEST HUMAN ATTRIBUTE</h3><p>Our memories of life are not a direct recording of events, but stories we tell ourselves. It is how we choose to remember things that matter. Perspective is the most underrated power that humans possess. The way we choose to view the world has the power to transform the lives we live. While you may hear most people say that it is important to move on and forget the past, I believe that it is the past that shapes how you view your present, and future. Your experiences, and how you choose to remember them, have a massive influence on how you view your present, and the decisions you make in life.</p><p>We often think of our memories as reliable archives of the past, like video files stored in our brain. The truth is far more fluid. Memory is a reconstructive process, not a reproductive one. Each time we recall a memory, it is not the event that has changed; but we have experienced a bit more of life, and our perspective has changed.</p><p>Think about a significant failure from your past. At the time, it may have felt like a crushing defeat, an event that would have felt like the end of the world. Years later, how do you remember it? For many, the sharp edges will have softened. You might now view that failure much differently than you did at that moment. What changed ? Think about it. The only reason it felt like a crushing defeat back then and not so much right now is because you evolved, and with you, so did your perspective. You might have faced much bigger obstacles in life after that, making that one particular moment now seem like a situation you’d rather be in. That experience may have acted as a stepping stone for other good memories in your life, making you look back at it as a fond memory now. With new experiences and wisdom, you learn to reframe the memory.</p><p>Perspective doesn’t just reshape the past; it actively constructs our present reality, and it is largely governed by our expectations. Events in the world are neutral data points until we measure them against our personal benchmarks. It is the gap between what happens and what we expected to happen that creates our emotional experience.</p><p>The same grade of 85% that would culminate into celebration time for a student who started studying only a night before the test, could be a result that warrants self-evaluation for a student whose grades generally hover in the high nineties. The external event is identical, but the outcome of the event is worlds apart because their underlying expectations were different. This principle applies everywhere. The number is objective; the experience is entirely subjective, defined by the benchmark it is measured against.</p><p>The most empowering realization is that perspective is not fixed. While we can’t always control what happens to us, we have a remarkable degree of freedom in choosing how we frame it. Surely, viewing things only from a positive perspective all the time is a bad idea, but having the ability to zoom in on the good even in the bad is an innate ability humans should have. This subtle shift doesn’t change the event, but it changes your relationship to it, moving you from a passive victim to an active agent in your own life.</p><p>Life isn’t about finding the one “correct” perspective. It’s about having a flexible approach—the ability to zoom in on the details when needed, zoom out to see the bigger picture, and consciously examine the expectations that color our vision. Your perspective is the most powerful tool you possess. It connects your past to your future. The world you and I live in is the same, but just that while you are measuring the facts, I am creating the meaning.</p></article>
+<article class="post essay"><span class="kind">essay</span><h3>Having a Spine is important, but hard</h3><p class="prompt">This was written as an entry to the Thinkers’ Club Write for Right 2026 contest.</p><p>I find myself in unfamiliar territory. The territory of controlling my instincts to speak up. The territory that requires me to find a balance between the truth and the beliefs of the society. An unknown territory it is, for me. But dare I say an eye-opening phase to go through.</p><p>When you feel like you have experienced all that life has to offer, there it is, waiting for you with a new challenge. I had never imagined having to experience this feeling of not being able to express myself freely. The feeling of restriction. A kind of censorship that is self-imposed, but in the interest of my personal life.</p><p>Standing for the truth, however unpopular it may be, is something I have always believed in. But when your life system itself doesn’t believe in the truth, and doesn’t expect any backtracking about it from you, it leaves you with little to say, and a lot to think about. Even the tiniest of confrontations feels like a disaster waiting to happen. Though rational provocation might lead to a change in ideological beliefs that are ingrained through years of hearing just one side of the story, the risk of things going south instead is so non-nominal that it makes you rethink the approach.</p><p>While there are a few folks out there taking on the system that is generationally flawed, here I am, unable to convince myself to even back them up in front of people who are victims of a certain narrative. I go to bed each night feeling proud of these warriors, feeling equally worthless myself. Not because I fail to support the truth, but because I fail to stand for it.</p><p>Sometimes in life, you have to make choices. You cannot have things go your way all the time, so you make a choice for what is more valuable to you. In this case, the choice happens to be between my beliefs and my ability to lead a suave life ahead. And I have made the choice. It might not necessarily be the most righteous of choices, but a choice that leaves me comfortable.</p><p>I can bear the feeling of regret that this choice brings with it, but I cannot bear the alienation that might follow if I make the other choice. So I can only hope that one day, the differences in our beliefs diminish, and my regret is short-lived, for if it does not, they lose their battle of morality, and I lose mine of courage.</p></article>
+<article class="post essay"><span class="kind">essay</span><h3>The Ticking Balm of Life</h3><p>“Time heals everything.” It’s a phrase we’ve all heard, often shared when we’re dealing with something difficult. It’s meant to be comforting, a reminder that the pain we feel today won’t last forever. While there’s truth to it, the saying can also be an oversimplification. It gives all the credit to time, while overlooking the work we do to heal ourselves.</p><p>Thinking of time as an active healer isn’t quite right. Time itself doesn’t do anything; it’s passive. Think of a sharp stone in a river. The river doesn’t decide to make the stone smooth. It’s the constant, steady flow of water over the stone that eventually wears down its sharp edges. For us, time is like that river. It provides the conditions for healing, but the actual process is something that happens within us.</p><p>This is why the advice to “let some time pass” is so common. When a wound is fresh, the pain can be overwhelming. Grief, anger, or sadness can feel all-consuming, making it hard to think clearly. Trying to “fix” things right away is often impossible. Giving it time means giving yourself a chance for the initial intensity to fade, which is the first step toward feeling better.</p><p>So what actually happens as time goes by?</p><p>First, we gain distance. An event that feels enormous and all-encompassing right after it happens will slowly start to feel smaller as we move away from it. The passing of days and months gives us a new perspective. The pain doesn’t necessarily disappear, but it stops being the only thing we can see. It becomes one part of our life story, not the whole thing.</p><p>Second, our memory of the event changes. We often think of memories as perfect recordings, but they aren’t. Each time we remember something, we change it slightly. As time passes, the intense emotional charge of a painful memory can begin to fade. We don’t forget what happened, but we might forget the exact sting of how it felt in that first moment. This is a natural way our minds protect us, allowing us to process difficult events without being constantly re-traumatized.</p><p>Finally, time allows for personal growth. A tree that’s been damaged doesn’t just go back to the way it was. Instead, it grows around the wound, forming a scar and continuing to reach for the sun. It becomes stronger in a new way. We do the same. In the time that follows a painful experience, we have new experiences, meet new people, and learn new things. We grow around our pain. The space it left might still be there, but it’s no longer an empty void. It becomes part of who we are.</p><p>So, while time doesn’t magically heal everything on its own, it provides the essential space we need to do the work of healing ourselves. It’s the setting where we can process, adapt, and grow. Time provides the opportunity, but the healing is something we achieve.</p></article></section>
+</div></main>
+<footer><div class="sig">ved<b>@</b>umn<b>:~$</b> exit 0</div><div><a href="index.html" style="color:var(--green)">back home</a></div></footer>
+</body></html>
